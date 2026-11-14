@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <meta name="description" content="CrestBank administrator sign-in.">
+    <title>Admin Sign In · CrestBank</title>
+    <link rel="icon" href="../../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="admin.css">
+    <script src="demo-admin-config.js" defer></script>
+    <script src="../demo-data.js" defer></script>
+    <script src="admin-auth.js?v=20261111-2" defer></script>
+    <script src="login.js" defer></script>
+  </head>
+  <body class="admin-login-page">
+    <main class="admin-login-shell">
+      <a class="admin-brand" href="../../index.html"><img src="../../static/images/favicon.svg" alt="" width="34" height="34"><span>CrestBank</span></a>
+      <section class="admin-login-card">
+        <p class="admin-eyebrow">ADMINISTRATOR SIGN IN</p>
+        <h1>Sign in to admin</h1>
+        <p class="admin-login-copy">Sign in with your authorized administrator account.</p>
+        <form class="admin-form" data-admin-login>
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="admin-button" type="submit">Sign in</button>
+          <p class="admin-status" role="status" aria-live="polite" data-login-status></p>
+        </form>
+        <p class="admin-demo-notice">Administrator access is verified using Supabase Auth and the active administrator membership.</p>
+      </section>
+      <a class="admin-back-link" href="../../index.html">Return to CrestBank</a>
+    </main>
+  </body>
+</html>

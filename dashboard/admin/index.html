@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <meta name="description" content="Manage CrestBank administrator and customer accounts.">
+    <title>Admin Dashboard · CrestBank</title>
+    <link rel="icon" href="../../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="admin.css">
+    <script src="demo-admin-config.js" defer></script>
+    <script src="admin-auth.js?v=20261111-4" defer></script>
+    <script src="../demo-data.js" defer></script>
+    <script src="admin.js?v=20261115-2" defer></script>
+  </head>
+  <body class="admin-page admin-auth-pending">
+    <svg class="admin-icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="admin-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="admin-icon-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h13"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/></symbol>
+      <symbol id="admin-icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="admin-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+      <symbol id="admin-icon-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></symbol>
+      <symbol id="admin-icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+      <symbol id="admin-icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+      <symbol id="admin-icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    </svg>
+    <div class="admin-shell">
+      <button class="admin-scrim" type="button" aria-label="Close admin navigation" data-admin-close></button>
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <a class="admin-brand" href="../../index.html"><img src="../../static/images/favicon.svg" alt="" width="32" height="32"><span>CrestBank</span></a>
+        <p class="admin-sidebar-label">ADMIN CONSOLE</p>
+        <nav class="admin-nav" aria-label="Admin sections">
+          <a class="admin-nav-link is-active" href="#overview" data-admin-nav="overview"><svg class="admin-icon"><use href="#admin-icon-grid"/></svg><span>Overview</span></a>
+          <p class="admin-sidebar-label admin-sidebar-customer-label">CUSTOMERS</p>
+          <div class="admin-sidebar-customers" data-sidebar-customers></div>
+          <a class="admin-nav-link" href="#child-admin" data-admin-nav="child-admin"><svg class="admin-icon"><use href="#admin-icon-user"/></svg><span>Child admin</span></a>
+        </nav>
+        <button class="admin-logout" type="button" data-admin-logout><svg class="admin-icon"><use href="#admin-icon-logout"/></svg><span>Sign out</span></button>
+      </aside>
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <button class="admin-menu-button" type="button" aria-label="Open admin navigation" aria-controls="admin-sidebar" aria-expanded="false" data-admin-toggle><svg class="admin-icon"><use href="#admin-icon-menu"/></svg></button>
+          <div><p class="admin-eyebrow">CUSTOMER DASHBOARD</p><h1>Admin console</h1></div>
+          <span class="admin-preview-badge">Admin</span>
+        </header>
+        <main class="admin-content">
+          <div class="admin-demo-warning"><strong>Customer management:</strong> </div>
+          <section class="admin-section admin-page-view" id="overview" data-owner-view="overview">
+            <div class="admin-section-heading admin-overview-heading"><div><p class="admin-eyebrow">OVERVIEW</p><h2>Customer accounts</h2><p>View and manage customer records .</p></div><button class="admin-button" type="button" data-create-customer-toggle>Create Customer</button></div>
+            <div class="admin-overview-grid">
+              <div class="admin-overview-card"><span class="admin-overview-label">Total customers</span><strong data-stat-total-customers>Loading…</strong><small>Non-deleted customer accounts</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label">Active customers</span><strong data-stat-active-customers>Loading…</strong><small>Active Supabase accounts</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label">Inactive customers</span><strong data-stat-inactive-customers>Loading…</strong><small>Inactive Supabase accounts</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label"> balances</span><strong data-stat-total-balance>Loading…</strong><small class="admin-status" role="status" aria-live="polite" data-stat-balance-status>Loading balances…</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label">Transactions</span><strong data-stat-transactions>Loading…</strong><small data-stat-transactions-detail>Account activity records; excludes balance adjustments</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label">Pending card requests</span><strong data-stat-pending-requests>Loading…</strong><small>Awaiting review</small></div>
+              <div class="admin-overview-card"><span class="admin-overview-label">Child admin</span><strong data-stat-child-admin>Status unavailable</strong><small>Current Supabase membership status</small></div>
+            </div>
+            <section class="admin-panel admin-code-reference" aria-labelledby="admin-code-reference-title">
+              <h3 id="admin-code-reference-title">Transfer and withdrawal codes</h3>
+              <div class="admin-code-reference-grid">
+                <p><span>Transfer code:</span><code>    287659</code></p>
+                <p><span>Withdrawal code:</span><code>  776894</code></p>
+              </div>
+            </section>
+            <p class="admin-status" role="status" aria-live="polite" data-statistics-status>Loading dashboard</p>
+            <form class="admin-panel admin-form" data-create-customer-form hidden>
+              <h3>Create customer</h3>
+              <div class="admin-field-grid">
+                <div><label for="create-customer-name">Full name</label><input id="create-customer-name" name="full_name" autocomplete="name" maxlength="100" required></div>
+                <div><label for="create-customer-email">Email address</label><input id="create-customer-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+                <div><label for="create-customer-phone">Phone number</label><input id="create-customer-phone" name="phone" type="tel" autocomplete="tel"></div>
+                <div><label for="create-customer-country">Country</label><input id="create-customer-country" name="country" autocomplete="country-name"></div>
+                <div><label for="create-customer-state">State / Province</label><input id="create-customer-state" name="state" autocomplete="address-level1"></div>
+                <div><label for="create-customer-city">City</label><input id="create-customer-city" name="city" autocomplete="address-level2"></div>
+                <div><label for="create-customer-postal">Postal / ZIP code</label><input id="create-customer-postal" name="postal_code" autocomplete="postal-code"></div>
+                <div class="admin-field-wide"><label for="create-customer-address">Residential address</label><input id="create-customer-address" name="residential_address" autocomplete="street-address" maxlength="160"></div>
+                <div><label for="create-customer-password">Temporary password</label><input id="create-customer-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
+                <div><label for="create-customer-confirm-password">Confirm password</label><input id="create-customer-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
+              </div>
+              <p>Customer email will be marked confirmed so they can sign in immediately with this password.</p>
+              <div class="admin-actions">
+                <button class="admin-button" type="submit" data-create-customer-submit>Create Customer</button>
+                <button class="admin-button admin-button-secondary" type="button" data-create-customer-cancel>Cancel</button>
+              </div>
+              <p class="admin-status" role="status" aria-live="polite" data-create-customer-status></p>
+            </form>
+            <label class="admin-customer-search-label" for="customer-search">Search customer accounts</label>
+            <input id="customer-search" class="admin-customer-search" type="search" data-customer-search placeholder="Search by name, email, or customer ID">
+            <label class="admin-customer-search-label" for="customer-status-filter">Filter by account status</label>
+            <select id="customer-status-filter" class="admin-customer-search" data-customer-status-filter>
+              <option value="all">All accounts</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <p class="admin-status" role="status" aria-live="polite" data-customer-list-status>Loading customer accounts…</p>
+            <div class="admin-customer-list admin-customer-grid" data-customer-list></div>
+          </section>
+          <section class="admin-section admin-page-view" id="customer-account" data-owner-view="customer" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">CUSTOMER ACCOUNT</p><h2 data-selected-customer-title>Customer account</h2><p data-selected-customer-subtitle>Select a customer account to view its details.</p></div><button class="admin-button admin-button-secondary" type="button" data-back-overview>Back to overview</button></div>
+            <div class="admin-customer-summary-panel admin-panel">
+              <div class="admin-customer-detail-content" data-customer-details></div>
+              <div class="admin-actions">
+                <button class="admin-button" type="button" data-customer-toggle>Deactivate customer</button>
+              </div>
+              <p class="admin-status" role="status" aria-live="polite" data-customer-status></p>
+            </div>
+          <section class="admin-section" id="balance">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">ACCOUNT</p><h2>Selected customer balances</h2><p>Stored simulated balances from Supabase; these are not real funds.</p></div></div>
+            <div class="admin-panel admin-recent-list">
+              <p class="admin-status" role="status" aria-live="polite" data-account-balances-status>Select a customer to view stored balances.</p>
+              <div data-account-balances></div>
+            </div>
+            <form class="admin-panel admin-form" data-add-balance-form>
+              <h3>Add simulated balance</h3>
+              <label for="add-balance-amount">Amount (USD)</label>
+              <input id="add-balance-amount" name="amount" type="number" min="0.01" max="1000000000000" step="0.01" inputmode="decimal" required>
+              <label for="add-balance-date">Transaction date</label>
+              <input id="add-balance-date" name="effectiveDate" type="date" required>
+              <label for="add-balance-description">Description (optional)</label>
+              <input id="add-balance-description" name="description" maxlength="200" placeholder="Balance adjustment">
+              <div class="admin-balance-actions">
+                <button class="admin-button" type="submit" data-add-balance-submit data-balance-operation="addition">Add Balance</button>
+                <button class="admin-button admin-button-secondary" type="submit" data-balance-operation="subtraction">Subtract Balance</button>
+              </div>
+              <p class="admin-status" role="status" aria-live="polite" data-add-balance-status>Select a customer to add a balance.</p>
+            </form>
+                      <div class="admin-section-heading"><div><p class="admin-eyebrow">ACCOUNT ACTIVITY</p><h2>Transactions &amp; account activity</h2><p>Customer activity and simulated-balance audit records, ordered newest first. Balance audit entries are not transactions.</p></div></div>
+            <div class="admin-panel admin-recent-list">
+              <p class="admin-status" role="status" aria-live="polite" data-account-activity-status>Select a customer to view account activity.</p>
+              <div data-account-activity></div>
+            </div>
+          </section>
+          <section class="admin-section" id="profile">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">CUSTOMER</p><h2>Edit profile information</h2><p>Changes are saved to the selected customer's Supabase profile.</p></div></div>
+            <form class="admin-panel admin-form admin-profile-form" data-profile-form>
+              <div class="admin-profile-image-row">
+                <span class="admin-profile-image-fallback" data-profile-image-fallback aria-hidden="true">CB</span>
+                <img class="admin-profile-image" alt="Customer profile picture preview" data-profile-preview hidden>
+                <div><label for="profile-picture">Profile picture</label><input id="profile-picture" name="picture" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG, or WebP up to 5 MB. Uploading a new image replaces the current picture.</small></div>
+              </div>
+              <div class="admin-field-grid">
+                <div><label for="profile-name">Full name</label><input id="profile-name" name="name" autocomplete="name" maxlength="100" required></div>
+                <div><label for="profile-email">Email address</label><input id="profile-email" name="email" type="email" autocomplete="email" required><small>Updating this email immediately changes the customer login email too.</small></div>
+                <div><label for="profile-phone">Phone number</label><input id="profile-phone" name="phone" type="tel" autocomplete="tel"></div>
+                <div><label for="profile-country">Country</label><input id="profile-country" name="country" autocomplete="country-name"></div>
+                <div><label for="profile-state">State / Province</label><input id="profile-state" name="state" autocomplete="address-level1"></div>
+                <div><label for="profile-city">City</label><input id="profile-city" name="city" autocomplete="address-level2"></div>
+                <div><label for="profile-postal">Postal / ZIP code</label><input id="profile-postal" name="postalCode" autocomplete="postal-code"></div>
+                <div class="admin-field-wide"><label for="profile-address">Residential address</label><input id="profile-address" name="address" autocomplete="street-address" maxlength="160"></div>
+              </div>
+              <button class="admin-button" type="submit">Save profile changes</button>
+              <p class="admin-status" role="status" aria-live="polite" data-profile-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="notifications">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">MESSAGING</p><h2>Manage dashboard notifications</h2><p>Choose the customer account that should receive the notification.</p></div></div>
+            <form class="admin-panel admin-form" data-notification-form>
+              <label for="notification-customer">Customer account</label>
+              <select id="notification-customer" name="customerId" data-notification-customer required></select>
+              <label for="notification-title">Message title</label>
+              <input id="notification-title" name="title" maxlength="80" placeholder="e.g. Account update" required>
+              <label for="notification-message">Notification message</label>
+              <textarea id="notification-message" name="message" rows="4" maxlength="500" placeholder="Write the message to show on the dashboard" required></textarea>
+              <button class="admin-button" type="submit" data-notification-submit>Send notification</button>
+              <button class="admin-button admin-button-secondary" type="button" data-notification-cancel hidden>Cancel edit</button>
+              <p class="admin-status" role="status" aria-live="polite" data-notification-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="support">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">CONTACT</p><h2>Customer support details</h2><p>These details belong to the selected customer's Support page.</p></div></div>
+            <form class="admin-panel admin-form" data-support-form>
+              <label for="support-email">Support email</label>
+              <input id="support-email" name="email" type="email" autocomplete="email">
+              <label for="support-phone">Support phone number</label>
+              <input id="support-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+              <button class="admin-button" type="submit">Save support details</button>
+              <p class="admin-status" role="status" aria-live="polite" data-support-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="card-requests">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">APPLICATIONS</p><h2>Card requests</h2><p>Review and manage requests submitted by all customers.</p></div><button class="admin-button admin-button-secondary" type="button" data-card-request-refresh>Refresh requests</button></div>
+            <p class="admin-status" role="status" aria-live="polite" data-card-request-status>Loading card requests…</p>
+            <div class="admin-request-list" data-card-request-list></div>
+          </section>
+          <p class="admin-status" role="status" aria-live="polite" data-notification-load-status>Select a customer account to load its Supabase notifications.</p>
+          <div class="admin-panel admin-recent-list"><h3>Recent notifications</h3><div data-admin-notifications></div></div>
+          <div class="admin-panel admin-recent-list"><h3>Notification history</h3><div data-notification-history></div></div>
+          </section>
+          <section class="admin-section admin-page-view" id="child-admin" data-owner-view="child-admin" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">ADMIN ACCESS</p><h2>Single child admin</h2><p>Manage the live Child Admin customer assignment.</p></div></div>
+            <form class="admin-panel admin-form" data-child-admin-form>
+              <p class="admin-login-copy" data-child-admin-summary></p>
+              <label for="child-admin-assignment">Assigned active customer</label>
+              <select id="child-admin-assignment" name="customerId" data-child-admin-assignment required></select>
+              <button class="admin-button" type="submit" data-child-admin-submit>Assign customer to Child Admin</button>
+              <p class="admin-status" role="status" aria-live="polite" data-child-admin-status></p>
+            </form>
+          </section>
+          <p class="admin-page-status" role="status" aria-live="polite" data-admin-error></p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

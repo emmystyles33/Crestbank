@@ -1,0 +1,222 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Accept Invitation · CrestBank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f4f7fc;
+      color: #17243a;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      background: #fff;
+      border: 1px solid #e5eaf2;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(25, 45, 75, .08);
+    }
+    h1 { margin: 0 0 10px; font-size: 25px; }
+    p { color: #637086; line-height: 1.6; }
+    label { display: block; margin: 18px 0 7px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5e2;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #174b91;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    #status { margin-top: 18px; font-size: 14px; overflow-wrap: anywhere; }
+    .error { color: #b42318; }
+    .success { color: #167044; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Accept your CrestBank invitation</h1>
+    <p id="intro">Verifying your secure invitation. Please wait...</p>
+
+    <form id="password-form" hidden>
+      <label for="password">Create your password</label>
+      <input id="password" type="password" minlength="8"
+        autocomplete="new-password" required>
+
+      <label for="confirm-password">Confirm your password</label>
+      <input id="confirm-password" type="password" minlength="8"
+        autocomplete="new-password" required>
+
+      <button id="submit-button" type="submit">Set password</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    const supabase = createClient(
+      "https://sporydimnwnjsocctwjj.supabase.co",
+      "sb_publishable_841rlNlcjVWz5ZwEm_HXaw_rq9w5N-A",
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          flowType: "pkce"
+        }
+      }
+    );
+
+    const form = document.getElementById("password-form");
+    const intro = document.getElementById("intro");
+    const status = document.getElementById("status");
+    const submitButton = document.getElementById("submit-button");
+
+    function showError(message) {
+      status.textContent = message;
+      status.className = "error";
+      intro.textContent = "We could not verify this secure link.";
+      form.hidden = true;
+    }
+
+    function showSuccess(message) {
+      status.textContent = message;
+      status.className = "success";
+    }
+
+    async function initializeInvitation() {
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      const hash = new URLSearchParams(url.hash.slice(1));
+
+      let result;
+
+      if (params.has("error")) {
+        throw new Error(
+          params.get("error_description") ||
+          params.get("error")
+        );
+      }
+
+      const code = params.get("code");
+      const tokenHash = params.get("token_hash");
+      const type = params.get("type");
+
+      if (code) {
+        result = await supabase.auth.exchangeCodeForSession(code);
+      } else if (tokenHash && type === "invite") {
+        result = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "invite"
+        });
+      } else if (tokenHash && type === "recovery") {
+        result = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery"
+        });
+      } else if (tokenHash || type) {
+        throw new Error(
+          "This link has an unsupported type or is missing its verification token. Request a new invitation or password-recovery link."
+        );
+      } else if (hash.get("access_token") && hash.get("refresh_token")) {
+        result = await supabase.auth.setSession({
+          access_token: hash.get("access_token"),
+          refresh_token: hash.get("refresh_token")
+        });
+      } else {
+        result = await supabase.auth.getSession();
+      }
+
+      if (result?.error) {
+        throw new Error(
+          `This link is invalid or has expired: ${result.error.message}`
+        );
+      }
+
+      const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+
+      if (!data.session) {
+        throw new Error(
+          "No valid password setup or recovery session was found. The link may have expired or already been used. Request a new link."
+        );
+      }
+
+      intro.textContent =
+        "Your secure link has been verified. Create a password for your CrestBank account.";
+
+      form.hidden = false;
+
+      // Remove authentication tokens from the visible address bar.
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmation =
+        document.getElementById("confirm-password").value;
+
+      if (password.length < 8) {
+        showError("Your password must contain at least 8 characters.");
+        return;
+      }
+
+      if (password !== confirmation) {
+        showError("The two passwords do not match.");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Saving password...";
+      status.textContent = "";
+
+      const { error } = await supabase.auth.updateUser({ password });
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Set password";
+
+      if (error) {
+        showError(error.message);
+        return;
+      }
+
+      form.hidden = true;
+      intro.textContent = "Your password has been updated.";
+      showSuccess(
+        "Your password has been saved successfully. You may close this page."
+      );
+    });
+
+    initializeInvitation().catch((error) => {
+      showError(error.message || "Password link verification failed.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#063b78">
+    <meta name="description" content="Sign in securely to your CrestBank account.">
+    <title>Log in · CrestBank</title>
+    <link rel="icon" href="../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../auth.css">
+    <script src="../auth.js?v=20261110-1" defer></script>
+  </head>
+  <body class="auth-page login-page">
+    <main class="login-layout">
+      <a class="login-brand" href="../index.html" aria-label="CrestBank home">
+        <svg class="login-mark" viewBox="0 0 56 64" aria-hidden="true">
+          <path d="M28 2 54 12v18c0 15-10.5 26-26 32C12.5 56 2 45 2 30V12L28 2Z" fill="currentColor"/>
+          <path d="m16 32 12-13 12 13m-24 9 12-13 12 13" fill="none" stroke="#0866e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="login-brand-name">CrestBank</span>
+        <span class="login-tagline">Your Money. Your World.</span>
+      </a>
+
+      <form class="login-form" data-auth-form>
+        <label class="sr-only" for="login-identity">Email address</label>
+        <input id="login-identity" name="identity" type="email" placeholder="Email Address" autocomplete="email" required>
+
+        <div class="password-field">
+          <label class="sr-only" for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle="login-password">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+
+        <button class="login-submit" type="submit">Log in</button>
+        <p class="form-message" role="status" aria-live="polite"></p>
+        <a class="forgot-link" href="../support/help/index.html">Forgot Password?</a>
+      </form>
+
+      <p class="support-prompt">Trouble signing in? <a href="../support/help/index.html">Contact Support</a></p>
+      <p class="signup-prompt">Don't have an account? <a href="../register/index.html">Sign Up</a></p>
+
+    </main>
+  </body>
+</html>

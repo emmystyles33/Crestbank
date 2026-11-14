@@ -1,0 +1,89 @@
+.transactions-content { width: min(100% - 48px, 640px); margin-top: -1px; }
+.transaction-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.filter-chip { min-height: 32px; padding: 6px 13px; border: 1px solid #edf1f7; border-radius: 999px; color: #64748b; background: #fff; font-size: .73rem; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.filter-chip:hover { border-color: #b7d4fb; color: #0866e8; }
+.filter-chip.is-selected { border-color: #0866e8; color: #fff; background: #0866e8; }
+.transaction-list { overflow: hidden; border: 1px solid #edf1f7; border-radius: 14px; background: #fff; box-shadow: 0 5px 14px rgba(27,56,95,.05); }
+.transaction-load-status { margin: 0; padding: 14px; color: #71819a; font-size: .75rem; line-height: 1.5; }
+.transaction-load-status.is-error { color: #a73535; }
+.transaction-date-heading { margin: 0; padding: 9px 13px; border-bottom: 1px solid #e8edf5; color: #71819a; background: #f9fbfe; font-size: .66rem; font-weight: 700; text-transform: uppercase; }
+.transaction-row { display: flex; min-height: 58px; align-items: center; gap: 10px; padding: 9px 13px; color: inherit; text-decoration: none; transition: background .15s; }
+.transaction-row:hover { background: #f8fbff; }
+.transaction-row:focus-visible { position: relative; z-index: 1; outline: 3px solid rgba(8,102,232,.55); outline-offset: -3px; }
+.transaction-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 10px; color: #0a9c5c; background: #e9f8f0; }
+.transaction-icon .icon { width: 15px; height: 15px; }
+.transaction-copy { min-width: 0; flex: 1; }
+.transaction-copy h3 { overflow: hidden; margin: 0; font-size: .77rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.transaction-copy time { display: block; margin-top: 2px; color: #71819a; font-size: .65rem; }
+.transaction-amount { flex: none; color: #07944f; font-size: .73rem; }
+.transaction-amount.is-outgoing { color: #b73535; }
+.transactions-empty { margin: 0; padding: 28px 14px; color: #71819a; font-size: .82rem; text-align: center; }
+.transactions-empty[hidden], .transaction-row[hidden], .transaction-date-heading[hidden] { display: none; }
+.new-transfer-link { display: inline-flex; margin-top: 14px; color: #0866e8; font-size: .78rem; font-weight: 650; }
+.new-transfer-link:hover { text-decoration: underline; }
+
+.transaction-detail-content { width: min(100% - 48px, 560px); margin-top: 0; }
+.transaction-back { display: inline-flex; min-height: 36px; align-items: center; gap: 7px; margin-bottom: 10px; color: #506482; font-size: .75rem; }
+.transaction-back:hover { color: #0866e8; }
+.transaction-back .icon { width: 15px; height: 15px; }
+.transaction-detail-card, .receipt-card { padding: 18px; border: 1px solid #edf1f7; border-radius: 15px; background: #fff; box-shadow: 0 6px 18px rgba(27,56,95,.06); }
+.transaction-amount-summary { padding: 3px 0 15px; text-align: center; }
+.transaction-status-icon { display: grid; width: 34px; height: 34px; margin: 0 auto 7px; place-items: center; border-radius: 11px; color: #0a9c5c; background: #e9f8f0; }
+.transaction-status-icon .icon { width: 17px; height: 17px; }
+.transaction-detail-amount { margin: 0; color: #07944f; font-size: clamp(1.35rem, 5vw, 1.8rem); font-weight: 800; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.transaction-status-pill { display: inline-flex; margin-top: 6px; padding: 4px 9px; border-radius: 999px; color: #087c4e; background: #e9f8f0; font-size: .64rem; font-weight: 700; }
+.transaction-detail-rows { margin: 0; }
+.transaction-detail-row { display: flex; min-height: 39px; align-items: center; justify-content: space-between; gap: 15px; padding: 8px 0; border-top: 1px solid #e8edf5; font-size: .72rem; }
+.transaction-detail-row dt { flex: none; color: #71819a; }
+.transaction-detail-row dd { min-width: 0; margin: 0; color: #17243b; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.transaction-reference { padding: 2px 5px; border-radius: 4px; background: #f1f6ff; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .65rem; }
+.transaction-detail-actions { display: grid; gap: 8px; margin-top: 13px; }
+.transaction-primary-action, .transaction-secondary-action { display: flex; min-height: 41px; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border: 0; border-radius: 9px; font-size: .75rem; font-weight: 700; text-align: center; cursor: pointer; }
+.transaction-primary-action { color: #fff; background: #0866e8; box-shadow: 0 5px 12px rgba(8,102,232,.2); }
+.transaction-primary-action:hover { background: #0758ca; }
+.transaction-secondary-action { color: #0866e8; background: #eaf3ff; }
+.transaction-secondary-action:hover { background: #dcecff; }
+.transaction-primary-action .icon, .transaction-secondary-action .icon { width: 15px; height: 15px; }
+.transaction-report-link { display: block; margin-top: 13px; color: #0866e8; font-size: .7rem; text-align: center; }
+.transaction-report-link:hover { text-decoration: underline; }
+.transaction-preview-note { margin: 9px 0 0; color: #8794a7; font-size: .64rem; line-height: 1.5; text-align: center; }
+.receipt-brand { display: flex; align-items: center; justify-content: center; gap: 7px; padding-bottom: 12px; color: #073a7b; font-size: .84rem; font-weight: 800; }
+.receipt-brand-mark { width: 24px; height: 24px; color: #0866e8; }
+.receipt-heading { margin: 0 0 12px; color: #0866e8; font-size: .7rem; font-weight: 750; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.receipt-amount { margin: 0 0 13px; color: #17243b; font-size: 1.25rem; font-weight: 800; text-align: center; }
+.receipt-actions { display: grid; gap: 8px; margin-top: 10px; }
+.receipt-actions[hidden] { display: none; }
+.transaction-report-link[type="button"] { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
+.receipt-status { display: none; margin: 0; padding: 9px 10px; border-radius: 8px; color: #155e40; background: #eaf8f0; font-size: .7rem; line-height: 1.45; }
+.receipt-status.is-visible { display: block; }
+.receipt-page .transaction-detail-content { max-width: 500px; }
+
+@media print {
+  .sidebar, .sidebar-scrim, .topbar, .transaction-back, .receipt-actions, .receipt-page .transaction-preview-note { display: none !important; }
+  .workspace { margin: 0 !important; }
+  .dashboard-page, .receipt-page, .workspace { background: #fff !important; }
+  .receipt-page .transaction-detail-content { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .receipt-card { border: 0; box-shadow: none; }
+  .transaction-detail-row { break-inside: avoid; }
+}
+
+@media (max-width: 720px) {
+  .transactions-content { width: min(100% - 32px, 560px); margin-top: 8px; }
+  .transaction-detail-content { width: min(100% - 32px, 560px); margin-top: 6px; }
+}
+
+@media (max-width: 480px) {
+  .transactions-content { width: calc(100% - 28px); }
+  .transaction-filters { flex-wrap: nowrap; overflow-x: auto; margin-right: -14px; padding: 1px 14px 8px 1px; scrollbar-width: thin; }
+  .filter-chip { flex: none; }
+  .transaction-row { gap: 8px; padding-inline: 10px; }
+  .transaction-copy h3 { font-size: .75rem; }
+  .transaction-amount { font-size: .68rem; }
+  .transaction-detail-content { width: calc(100% - 28px); }
+  .transaction-detail-card, .receipt-card { padding: 14px; }
+  .transaction-detail-row { gap: 10px; font-size: .7rem; }
+}
+
+@media (max-width: 340px) {
+  .transactions-page { min-width: 0; }
+}

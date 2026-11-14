@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#031f45">
+    <meta name="description" content="Simple digital banking for your everyday life.">
+    <title>CrestBank · Your Money. Your World.</title>
+    <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v6H6a2 2 0 0 1-2-2v-4Zm16 0h-3v6h1a2 2 0 0 0 2-2v-4ZM17 19a5 5 0 0 1-5 2h-1"/></symbol>
+      <symbol id="i-device" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h13"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/><path d="M16 13h.01"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <p><strong>24/7 support</strong><span> · We're here whenever you need us</span></p>
+        <a href="#support">Contact us</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#" aria-label="CrestBank home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2 36 9v11c0 9-6.5 15-16 18C10.5 35 4 29 4 20V9l16-7Z" fill="currentColor"/>
+            <path d="m12 22 8-8 8 8m-16 5 8-8 8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>CrestBank</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#security">Security</a>
+          <a href="#support">Support</a>
+          <a class="button button-outline" href="login/index.html">Log in</a>
+          <a class="button button-primary nav-cta" href="register/index.html">Open an account</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow-pill">Digital banking, simplified</span>
+            <h1>Your Money.<br>Your World.</h1>
+            <p class="hero-lead">Open an account in minutes, manage your balances, send money and request a card, all from one secure place on your phone or computer.</p>
+            <div class="hero-actions">
+              <a class="button button-light button-large" href="register/index.html">Open an account <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="button button-glass button-large" href="login/index.html">Log in</a>
+            </div>
+            <ul class="hero-points">
+              <li><svg class="icon"><use href="#i-shield"/></svg>Protected sign-in</li>
+              <li><svg class="icon"><use href="#i-headset"/></svg>24/7 customer support</li>
+              <li><svg class="icon"><use href="#i-device"/></svg>Works on any device</li>
+            </ul>
+          </div>
+          <figure class="hero-photo">
+            <img src="static/images/landing/online-banking.jpg" alt="Customer using CrestBank online banking on a phone" fetchpriority="high">
+            <figcaption class="availability-badge"><span></span><b>24/7 Support</b><small>Always online</small></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="support-strip" aria-label="24/7 support">
+        <div class="wrap support-strip-inner">
+          <span class="support-icon"><svg class="icon"><use href="#i-headset"/></svg></span>
+          <div class="support-strip-copy">
+            <h2>24/7 contact support available</h2>
+            <p>Have an issue or a question? Contact us any time, day or night, and our team will help you.</p>
+          </div>
+          <a class="button button-primary" href="#support">Contact support <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">Features</span>
+            <h2>Everything you need to bank with confidence</h2>
+            <p>Simple tools that make everyday money tasks quick and clear.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><h3>Multi-currency wallet</h3><p>Hold and track your balances in one place, and swap between supported currencies.</p></article>
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-send"/></svg></span><h3>Easy transfers</h3><p>Send money to other accounts with a clear review step and PIN confirmation every time.</p></article>
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-card"/></svg></span><h3>Cards</h3><p>Request a card, view its details and manage its settings right from your account.</p></article>
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-history"/></svg></span><h3>Clear history</h3><p>See every transaction with its status and download a receipt whenever you need one.</p></article>
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-bell"/></svg></span><h3>Instant notifications</h3><p>Stay informed about account activity and security events as they happen.</p></article>
+            <article class="feature-card"><span class="feature-icon"><svg class="icon"><use href="#i-help"/></svg></span><h3>Help when you need it</h3><p>Open a support ticket or chat with our team around the clock.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase-section section-tint">
+        <div class="wrap showcase-grid">
+          <article class="showcase-card">
+            <img src="static/images/landing/card.jpg" alt="CrestBank card held in front of a phone" loading="lazy">
+            <div class="showcase-copy">
+              <h2>Your card, your control</h2>
+              <p>Request a card, view its details and manage its settings right from your account.</p>
+              <a class="button button-light" href="register/index.html">Get started <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="showcase-card">
+            <img src="static/images/landing/growth.jpg" alt="Growth chart showing rising balances" loading="lazy">
+            <div class="showcase-copy">
+              <h2>See your money clearly</h2>
+              <p>Track balances, transactions and receipts in one simple, easy-to-read place.</p>
+              <a class="button button-light" href="register/index.html">Open an account <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">How it works</span>
+            <h2>Get started in three steps</h2>
+          </div>
+          <ol class="steps-grid">
+            <li><span class="step-number">1</span><h3>Create your account</h3><p>Sign up with your details and verify your email.</p></li>
+            <li><span class="step-number">2</span><h3>Set your PIN</h3><p>Choose a 4-digit transaction PIN to protect your money.</p></li>
+            <li><span class="step-number">3</span><h3>Start banking</h3><p>Fund your wallet, send money and manage your cards.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="security">
+        <div class="wrap security-inner">
+          <div class="security-copy">
+            <span class="eyebrow">Security</span>
+            <h2>Built to keep your account safe</h2>
+            <p>We protect your account with layered safeguards so you stay in control of your money.</p>
+            <ul class="security-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Transaction PIN required to confirm transfers</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Automatic lockout after repeated failed sign-ins</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Security alerts for important account activity</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Manage and review your signed-in devices</li>
+            </ul>
+          </div>
+          <div class="security-art" aria-hidden="true">
+            <div class="security-orbit orbit-one"></div>
+            <div class="security-orbit orbit-two"></div>
+            <div class="security-shield"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <span class="security-spark spark-one"></span><span class="security-spark spark-two"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="support">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">Support</span>
+            <h2>We're here 24/7</h2>
+            <p>If you have any issue, you can contact us at any time.</p>
+          </div>
+          <div class="contact-grid">
+            <a class="contact-card" href="support/help/index.html">
+              <svg class="contact-icon icon"><use href="#i-help"/></svg>
+              <h3>Help center</h3><p>Browse answers or open a ticket.</p>
+            </a>
+            <a class="contact-card" href="mailto:crestbanksupport@gmail.com">
+              <svg class="contact-icon icon"><use href="#i-mail"/></svg>
+              <h3>Email us</h3><p>crestbanksupport@gmail.com</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" id="get-started">
+        <div class="wrap">
+          <h2>Ready to join CrestBank?</h2>
+          <p>Open your account today, it only takes a few minutes.</p>
+          <div class="hero-actions centered-actions">
+            <a class="button button-light button-large" href="register/index.html">Open an account <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="button button-glass button-large" href="login/index.html">Log in</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand brand-footer" href="#"><span>CrestBank</span></a>
+          <nav aria-label="Footer navigation">
+            <a href="#features">About</a><a href="#security">Terms</a><a href="#security">Privacy</a><a href="#support">Support</a><a href="dashboard/admin/login.html">Admin preview</a>
+          </nav>
+        </div>
+        <p class="copyright">© 2026 CrestBank. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

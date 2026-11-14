@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f7fc">
+    <meta name="description" content="Create your CrestBank account.">
+    <title>Create your account · CrestBank</title>
+    <link rel="icon" href="../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../auth.css">
+    <script src="../auth.js" defer></script>
+  </head>
+  <body class="auth-page register-page">
+    <main class="register-card">
+      <a class="register-brand" href="../index.html" aria-label="CrestBank home">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2 36 9v11c0 9-6.5 15-16 18C10.5 35 4 29 4 20V9l16-7Z" fill="currentColor"/>
+          <path d="m12 22 8-8 8 8m-16 5 8-8 8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CrestBank</span>
+      </a>
+      <h1>Create Your Account</h1>
+      <p class="register-intro">Join CrestBank and get started today.</p>
+
+      <form class="register-form" data-auth-form>
+        <div class="form-message register-error-message" role="alert" aria-live="assertive" hidden>
+          <p>We could not create your account. For security, new accounts are opened by our support team after verifying your identity. Please contact support.</p>
+          <p><a href="https://creastbnk.top/support/help">Contact Support</a> or email <a href="mailto:crestbanksupport@gmail.com">crestbanksupport@gmail.com</a>.</p>
+        </div>
+
+        <label for="full-name">Full name</label>
+        <input id="full-name" name="name" type="text" placeholder="John Doe" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" placeholder="+1 555 555 0123" autocomplete="tel" required>
+
+        <label for="date-of-birth">Date of birth</label>
+        <input id="date-of-birth" name="birthdate" type="date" autocomplete="bday" required>
+
+        <label for="country">Country</label>
+        <select id="country" name="country" autocomplete="country-name" required>
+          <option value="" selected disabled>Select your country</option>
+          <option>Australia</option>
+          <option>Canada</option>
+          <option>Ghana</option>
+          <option>India</option>
+          <option>Kenya</option>
+          <option>Nigeria</option>
+          <option>New Zealand</option>
+          <option>United Kingdom</option>
+          <option>United States</option>
+          <option>Other</option>
+        </select>
+
+        <div class="address-row">
+          <div>
+            <label for="region">State/Province</label>
+            <input id="region" name="region" type="text" autocomplete="address-level1">
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2">
+          </div>
+        </div>
+
+        <label for="street-address">Residential address</label>
+        <input id="street-address" name="address" type="text" placeholder="Street address" autocomplete="street-address" required>
+
+        <label for="postal-code">Postal/ZIP code</label>
+        <input id="postal-code" name="postalCode" type="text" autocomplete="postal-code" required>
+
+        <label for="register-password">Password</label>
+        <div class="password-field register-password-field">
+          <input id="register-password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" pattern="(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="Use at least 8 characters, including a number and a symbol." required>
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle="register-password">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+        <p class="password-hint">Use at least 8 characters, including a number and a symbol.</p>
+
+        <label for="confirm-password">Confirm password</label>
+        <div class="password-field register-password-field">
+          <input id="confirm-password" name="confirmPassword" type="password" placeholder="Repeat your password" autocomplete="new-password" minlength="8" required>
+          <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle="confirm-password">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+
+        <label class="terms-checkbox">
+          <input name="terms" type="checkbox" required>
+          <span>I agree to the <a href="../support/help/index.html">Terms of Service</a> and <a href="../support/help/index.html">Privacy Policy</a>.</span>
+        </label>
+        <button class="register-submit" type="submit">Create Account</button>
+      </form>
+
+      <p class="register-support">Need help creating an account? <a href="../support/help/index.html">Contact Support</a></p>
+      <p class="register-login">Already have an account? <a href="../login/index.html">Log in</a></p>
+    </main>
+  </body>
+</html>
