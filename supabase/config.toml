@@ -1,0 +1,10 @@
+project_id = "sporydimnwnjsocctwjj"
+
+[functions.crestbank-simulated-swap]
+# Let the function answer browser OPTIONS preflights without a JWT. Its POST
+# handler still requires a valid customer JWT and verifies it with auth.getUser().
+verify_jwt = false
+
+[functions.crestbank-customer-language]
+# The handler authenticates the customer's JWT itself so browser preflights work.
+verify_jwt = false

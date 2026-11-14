@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <meta name="description" content="Prepare a bank transfer with CrestBank.">
+    <title>Send money · CrestBank</title>
+    <link rel="icon" href="../../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../dashboard.css?v=20261112-3">
+    <link rel="stylesheet" href="transfer.css">
+    <script src="../i18n.js?v=20261112-1" defer></script>
+    <script src="../demo-data.js" defer></script>
+    <script src="../../auth.js?v=20261112-10" defer></script>
+    <script src="../dashboard.js?v=20261112-6" defer></script>
+    <script src="transfer.js?v=20261111-1" defer></script>
+  </head>
+  <body class="dashboard-page transfer-page">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h13"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/><path d="M16 13h.01"/></symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3"/></symbol>
+      <symbol id="icon-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3"/><path d="M12 17h.01"/></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></symbol>
+      <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h12"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <button class="sidebar-scrim" type="button" aria-label="Close navigation" data-sidebar-close></button>
+      <aside class="sidebar" id="dashboard-sidebar" aria-label="Account navigation">
+        <a class="brand" href="../../index.html" aria-label="CrestBank home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 9v11c0 9-6.5 15-16 18C10.5 35 4 29 4 20V9l16-7Z" fill="currentColor"/><path d="m12 22 8-8 8 8m-16 5 8-8 8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>CrestBank</span>
+        </a>
+        <nav class="side-nav" aria-label="Account">
+          <a class="nav-item" href="../index.html"><svg class="icon"><use href="#icon-home"/></svg><span>Home</span></a>
+          <a class="nav-item" href="../wallet/index.html"><svg class="icon"><use href="#icon-wallet"/></svg><span>Wallet</span></a>
+          <a class="nav-item" href="../cards/index.html"><svg class="icon"><use href="#icon-card"/></svg><span>Cards</span></a>
+          <a class="nav-item" href="../transactions/index.html"><svg class="icon"><use href="#icon-list"/></svg><span>Transactions</span></a>
+          <a class="nav-item is-active" href="index.html" aria-current="page"><svg class="icon"><use href="#icon-send"/></svg><span>Transfer</span></a>
+          <a class="nav-item" href="../withdraw/index.html"><svg class="icon"><use href="#icon-arrow-left"/></svg><span>Withdraw</span></a>
+          <a class="nav-item" href="../fund-wallet/index.html"><svg class="icon"><use href="#icon-plus"/></svg><span>Fund Wallet</span></a>
+          <a class="nav-item" href="../swap/index.html"><svg class="icon"><use href="#icon-swap"/></svg><span>Swap</span></a>
+          <button class="nav-item" type="button" data-section="Support"><svg class="icon"><use href="#icon-support"/></svg><span>Support</span></button>
+          <button class="nav-item" type="button" data-section="Notifications"><svg class="icon"><use href="#icon-bell"/></svg><span>Notifications</span></button>
+          <button class="nav-item" type="button" data-section="Profile"><svg class="icon"><use href="#icon-user"/></svg><span>Profile</span></button>
+          <button class="nav-item" type="button" data-section="Settings"><svg class="icon"><use href="#icon-settings"/></svg><span>Settings</span></button>
+          <button class="nav-item" type="button" data-section="Security"><svg class="icon"><use href="#icon-shield"/></svg><span>Security</span></button>
+        </nav>
+        <a class="nav-item logout-link" href="../../login/index.html"><svg class="icon"><use href="#icon-logout"/></svg><span>Log out</span></a>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button class="icon-button menu-button" type="button" aria-label="Open navigation" aria-controls="dashboard-sidebar" aria-expanded="false" data-sidebar-toggle><svg class="icon"><use href="#icon-menu"/></svg></button>
+          <div class="transfer-page-heading">
+            <a class="back-button" href="../index.html" aria-label="Back to dashboard"><svg class="icon"><use href="#icon-arrow-left"/></svg></a>
+            <h1 class="page-title">Send money</h1>
+          </div>
+          <div class="topbar-tools">
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-popover" data-popover-toggle="notification-popover"><svg class="icon"><use href="#icon-bell"/></svg><span class="notification-dot" aria-hidden="true"></span></button>
+              <div class="popover notification-popover" id="notification-popover" hidden><h2>Notifications</h2><p>You're all caught up.</p></div>
+            </div>
+            <div class="popover-wrap">
+              <button class="avatar-button" type="button" aria-label="Open Mary King's profile menu" aria-expanded="false" aria-controls="profile-popover" data-popover-toggle="profile-popover"><span class="avatar" aria-hidden="true" data-customer-avatar>--</span></button>
+              <div class="popover profile-popover" id="profile-popover" hidden><strong>Mary King</strong><span data-profile-email>mary@example.com</span><a href="../../login/index.html">Log out</a></div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content transfer-content">
+          <section class="transfer-intro">
+            <h2>Transfer to a bank account</h2>
+            <p>Only fields marked <span aria-hidden="true">*</span> are required. Bank name, routing number, and description are optional.</p>
+          </section>
+          <form class="transfer-form" data-transfer-form novalidate>
+            <div class="transfer-field">
+              <label for="recipient-name">Recipient name <span aria-hidden="true">*</span></label>
+              <input id="recipient-name" name="recipientName" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="transfer-field">
+              <label for="bank-name">Bank name <span class="optional-label">Optional</span></label>
+              <input id="bank-name" name="bankName" type="text" autocomplete="off" maxlength="100">
+            </div>
+            <div class="transfer-field">
+              <label for="routing-number">Routing number <span class="optional-label">Optional</span></label>
+              <input id="routing-number" name="routingNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="30">
+            </div>
+            <div class="transfer-field">
+              <label for="account-number">Account number <span aria-hidden="true">*</span></label>
+              <input id="account-number" name="accountNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="34" required>
+            </div>
+            <div class="transfer-field">
+              <label for="confirm-account-number">Confirm account number <span aria-hidden="true">*</span></label>
+              <input id="confirm-account-number" name="confirmAccountNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="34" required>
+            </div>
+            <div class="transfer-field">
+              <span class="transfer-field-label" id="account-type-label">Account type <span aria-hidden="true">*</span></span>
+              <input type="hidden" name="accountType" value="">
+              <div class="account-type-select" data-account-type-select>
+                <button class="account-type-trigger" type="button" aria-labelledby="account-type-label account-type-value" aria-haspopup="listbox" aria-expanded="false" aria-required="true" aria-controls="account-type-options" data-account-type-trigger>
+                  <span id="account-type-value" data-account-type-value>Select account type</span>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+                </button>
+                <div class="account-type-options" id="account-type-options" role="listbox" aria-labelledby="account-type-label" hidden>
+                  <div class="account-type-option" role="option" aria-selected="false" tabindex="-1" data-account-type-option="checking">Checking</div>
+                  <div class="account-type-option" role="option" aria-selected="false" tabindex="-1" data-account-type-option="savings">Savings</div>
+                  <div class="account-type-option" role="option" aria-selected="false" tabindex="-1" data-account-type-option="business">Business</div>
+                </div>
+              </div>
+              <p class="account-type-error" role="alert" data-account-type-error hidden>Select an account type.</p>
+            </div>
+            <div class="transfer-field">
+              <label for="transfer-amount">Transfer amount (USD) <span aria-hidden="true">*</span></label>
+              <input id="transfer-amount" name="amount" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" placeholder="0.00" required>
+            </div>
+            <div class="transfer-field">
+              <label for="transfer-date">Transfer date</label>
+              <input id="transfer-date" name="transferDate" type="date" readonly>
+              <small>Automatically set to today's date.</small>
+            </div>
+            <div class="transfer-field transfer-field-wide">
+              <label for="transfer-description">Description <span class="optional-label">Optional</span></label>
+              <textarea id="transfer-description" name="description" rows="3" maxlength="240" placeholder="Add a note (optional)"></textarea>
+            </div>
+            <p class="transfer-privacy">For your safety, cross check bank account details before making transfer.</p>
+            <button class="transfer-submit" type="submit">Review transfer</button>
+            <p class="transfer-message" role="status" aria-live="polite" data-transfer-message></p>
+          </form>
+        </main>
+      </div>
+    </div>
+    <dialog class="transfer-dialog" aria-labelledby="transfer-dialog-title" data-transfer-dialog>
+      <div class="transfer-dialog-content">
+        <button class="transfer-dialog-close" type="button" aria-label="Close dialog" data-transfer-close>&times;</button>
+        <section data-transfer-review>
+          <h2 id="transfer-dialog-title">Confirm transfer details</h2>
+          <p class="transfer-dialog-note">Please make sure these details are correct. before transfer.</p>
+          <dl class="transfer-review-details">
+            <div><dt>Recipient</dt><dd data-review-recipient></dd></div>
+            <div><dt>Bank</dt><dd data-review-bank></dd></div>
+            <div><dt>Account</dt><dd data-review-account></dd></div>
+            <div><dt>Account type</dt><dd data-review-type></dd></div>
+            <div><dt>Amount</dt><dd data-review-amount></dd></div>
+            <div><dt>Transfer date</dt><dd data-review-date></dd></div>
+            <div data-review-description-row hidden><dt>Description</dt><dd data-review-description></dd></div>
+          </dl>
+          <div class="transfer-dialog-actions">
+            <button type="button" class="transfer-dialog-secondary" data-transfer-close>Cancel</button>
+            <button type="button" class="transfer-submit" data-transfer-next>Next</button>
+          </div>
+        </section>
+        <section data-transfer-code-step hidden>
+          <h2>Transfer code</h2>
+          <p class="transfer-dialog-note">Note repeatation of wrong code may lead to account blocking.</p>
+          <span class="transfer-code-label" id="demo-transfer-code-label">Enter transfer code</span>
+          <div class="transfer-code-boxes" role="group" aria-labelledby="demo-transfer-code-label">
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 1 of 6" required>
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 2 of 6" required>
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 3 of 6" required>
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 4 of 6" required>
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 5 of 6" required>
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" aria-label="Digit 6 of 6" required>
+          </div>
+          <p class="transfer-error" role="alert" aria-live="assertive" data-transfer-code-error hidden></p>
+          <div class="transfer-dialog-actions">
+            <button type="button" class="transfer-dialog-secondary" data-transfer-back>Back</button>
+            <button type="button" class="transfer-submit" data-transfer-send>Send transfer</button>
+          </div>
+        </section>
+      </div>
+      <div class="transfer-status-layer" data-transfer-status-layer hidden>
+        <section class="transfer-status-card" data-transfer-processing role="status" aria-live="polite">
+          <span class="transfer-status-spinner" aria-hidden="true"></span>
+          <h2>Processing transfer</h2>
+          <p>Please wait while we review your request.</p>
+        </section>
+        <section class="transfer-status-card transfer-status-failure" data-transfer-failure role="alert" aria-live="assertive" hidden>
+          <span class="transfer-failure-icon" aria-hidden="true">!</span>
+          <h2>Transfer failed</h2>
+          <p>Please contact <a href="../support/index.html">Customer Support</a> to resolve this issue.</p>
+          <button type="button" class="transfer-submit" data-transfer-failure-close>Close</button>
+        </section>
+      </div>
+    </dialog>
+    <p class="toast-message" role="status" aria-live="polite" data-toast></p>
+  </body>
+</html>

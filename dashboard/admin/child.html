@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fc">
+    <meta name="description" content="CrestBank assigned-account child admin preview.">
+    <title>Assigned Account · CrestBank Admin</title>
+    <link rel="icon" href="../../static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="admin.css">
+    <script src="demo-admin-config.js" defer></script>
+    <script src="admin-auth.js?v=20261111-4" defer></script>
+    <script src="../demo-data.js" defer></script>
+    <script src="child.js?v=20261111-7" defer></script>
+  </head>
+  <body class="admin-page admin-auth-pending">
+    <svg class="admin-icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="admin-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="admin-icon-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h13"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/></symbol>
+      <symbol id="admin-icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="admin-icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+      <symbol id="admin-icon-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3M12 17h.01"/></symbol>
+      <symbol id="admin-icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+      <symbol id="admin-icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+      <symbol id="admin-icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    </svg>
+    <div class="admin-shell">
+      <button class="admin-scrim" type="button" aria-label="Close admin navigation" data-admin-close></button>
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <a class="admin-brand" href="../../index.html"><img src="../../static/images/favicon.svg" alt="" width="32" height="32"><span>CrestBank</span></a>
+        <p class="admin-sidebar-label">CHILD ADMIN</p>
+        <nav class="admin-nav" aria-label="Child admin sections">
+          <a class="admin-nav-link is-active" href="#overview" data-child-nav="overview"><svg class="admin-icon"><use href="#admin-icon-grid"/></svg><span>Overview</span></a>
+          <a class="admin-nav-link" href="#balance" data-child-nav="balance"><svg class="admin-icon"><use href="#admin-icon-wallet"/></svg><span>Balance</span></a>
+          <a class="admin-nav-link" href="#profile" data-child-nav="profile"><svg class="admin-icon"><use href="#admin-icon-user"/></svg><span>Customer profile</span></a>
+          <a class="admin-nav-link" href="#notifications" data-child-nav="notifications"><svg class="admin-icon"><use href="#admin-icon-bell"/></svg><span>Notifications</span></a>
+          <a class="admin-nav-link" href="#support" data-child-nav="support"><svg class="admin-icon"><use href="#admin-icon-support"/></svg><span>Customer support</span></a>
+          <a class="admin-nav-link" href="#card-requests" data-child-nav="card-requests"><svg class="admin-icon"><use href="#admin-icon-card"/></svg><span>Card requests</span></a>
+        </nav>
+        <button class="admin-logout" type="button" data-admin-logout><svg class="admin-icon"><use href="#admin-icon-logout"/></svg><span>Logout</span></button>
+      </aside>
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <button class="admin-menu-button" type="button" aria-label="Open admin navigation" aria-controls="admin-sidebar" aria-expanded="false" data-admin-toggle><svg class="admin-icon"><use href="#admin-icon-menu"/></svg></button>
+          <div><p class="admin-eyebrow"> ADMIN PREVIEW</p><h1 data-child-page-title>Overview</h1></div>
+          <span class="admin-preview-badge"> Admin</span>
+        </header>
+        <main class="admin-content">
+          <div class="admin-demo-warning"><strong>Live assignment:</strong></div>
+          <section class="admin-section" id="overview" data-child-view="overview">
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">YOUR ASSIGNMENT</p><h2>customer account</h2><p></p></div></div>
+            <article class="admin-panel child-account-panel">
+              <span class="admin-overview-label">Customer name</span>
+              <strong data-child-customer-name></strong>
+              <span class="admin-overview-label">Customer email</span>
+              <strong data-child-customer-email></strong>
+              <span class="admin-overview-label">balances</span>
+              <strong data-child-customer-balance>Loading…</strong>
+              <small class="admin-status" role="status" aria-live="polite" data-child-balance-overview-status>Loading balances </small>
+              <p class="admin-login-copy">You can manage this customer's profile, balance, notifications, and card requests.</p>
+            </article>
+            <section class="admin-panel admin-code-reference" aria-labelledby="child-code-reference-title">
+              <h3 id="child-code-reference-title">Transfer and withdrawal codes</h3>
+              <div class="admin-code-reference-grid">
+                <p><span>Transfer code:</span><code>   287659</code></p>
+                <p><span>Withdrawal code:</span><code>  776894</code></p>
+              </div>
+            </section>
+          </section>
+          <section class="admin-section" id="balance" data-child-view="balance" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">ACCOUNT</p><h2>Balance</h2></div></div>
+            <div class="admin-panel admin-recent-list">
+              <h3>Stored balances</h3>
+              <div data-child-stored-balances></div>
+              <p class="admin-status" role="status" aria-live="polite" data-child-stored-balances-status>Loading balances.</p>
+            </div>
+            <form class="admin-panel admin-form child-account-panel" data-child-add-balance-form>
+              <h3>Add balance</h3>
+              <div class="admin-current-value"><span>Current stored balance</span><strong data-child-stored-current-balance>Loading…</strong></div>
+              <label for="child-add-balance-amount">Amount (USD)</label>
+              <input id="child-add-balance-amount" name="amount" type="number" min="0.01" max="1000000000000" step="0.01" inputmode="decimal" required>
+              <label for="child-add-balance-date">Transaction date</label>
+              <input id="child-add-balance-date" name="effectiveDate" type="date" required>
+              <label for="child-add-balance-description">Description (optional)</label>
+              <input id="child-add-balance-description" name="description" maxlength="200" placeholder="Balance adjustment">
+              <div class="admin-balance-actions">
+                <button class="admin-button" type="submit" data-child-add-balance-submit data-child-balance-operation="addition">Add Balance</button>
+                <button class="admin-button admin-button-secondary" type="submit" data-child-balance-operation="subtraction">Subtract Balance</button>
+              </div>
+              <p class="admin-status" role="status" aria-live="polite" data-child-add-balance-status>Adding balance is limited to your assigned customer.</p>
+            </form>
+            <div class="admin-panel admin-recent-list">
+              <h3>Stored account activity and balance history</h3>
+              <div data-child-account-activity></div>
+              <p class="admin-status" role="status" aria-live="polite" data-child-account-activity-status>Loading account activity…</p>
+            </div>
+          </section>
+          <section class="admin-section" id="profile" data-child-view="profile" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">CUSTOMER</p><h2>Customer profile</h2></div></div>
+            <form class="admin-panel admin-form child-account-panel" data-child-profile-form>
+              <div class="admin-profile-image-row">
+                <span class="admin-profile-image-fallback" data-child-profile-image-fallback aria-hidden="true">CB</span>
+                <img class="admin-profile-image" alt="Customer profile picture preview" data-child-profile-preview hidden>
+                <div><label for="child-profile-picture">Profile picture</label><input id="child-profile-picture" name="picture" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG, or WebP up to 5 MB. Uploading a new image replaces the current picture.</small></div>
+              </div>
+              <div class="admin-field-grid">
+                <div><label for="child-profile-name">Full name</label><input id="child-profile-name" name="name" maxlength="100" required></div>
+                <div><label for="child-profile-email">Email address</label><input id="child-profile-email" name="email" type="email" required></div>
+                <div><label for="child-profile-phone">Phone number</label><input id="child-profile-phone" name="phone" type="tel"></div>
+                <div><label for="child-profile-country">Country</label><input id="child-profile-country" name="country"></div>
+                <div><label for="child-profile-state">State / Province</label><input id="child-profile-state" name="state"></div>
+                <div><label for="child-profile-city">City</label><input id="child-profile-city" name="city"></div>
+                <div><label for="child-profile-postal">Postal / ZIP code</label><input id="child-profile-postal" name="postalCode"></div>
+                <div class="admin-field-wide"><label for="child-profile-address">Residential address</label><input id="child-profile-address" name="address" maxlength="160"></div>
+              </div>
+              <button class="admin-button" type="submit">Save profile changes</button>
+              <p class="admin-status" role="status" aria-live="polite" data-child-profile-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="notifications" data-child-view="notifications" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">MESSAGING</p><h2>Notifications</h2></div></div>
+            <form class="admin-panel admin-form" data-child-notification-form>
+              <label for="child-notification-customer">Customer account</label>
+              <select id="child-notification-customer" name="customerId" data-child-notification-customer required></select>
+              <label for="child-notification-title">Message title</label>
+              <input id="child-notification-title" name="title" maxlength="80" required>
+              <label for="child-notification-message">Message</label>
+              <textarea id="child-notification-message" name="message" rows="4" maxlength="500" required></textarea>
+              <button class="admin-button" type="submit" data-child-notification-submit>Send notification</button>
+              <button class="admin-button admin-button-secondary" type="button" data-child-notification-cancel hidden>Cancel edit</button>
+              <p class="admin-status" role="status" aria-live="polite" data-child-notification-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="support" data-child-view="support" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">CONTACT</p><h2>Customer support details</h2><p>These details belong only to your assigned customer Support page.</p></div></div>
+            <form class="admin-panel admin-form" data-child-support-form>
+              <label for="child-support-email">Support email</label>
+              <input id="child-support-email" name="email" type="email" autocomplete="email">
+              <label for="child-support-phone">Support phone number</label>
+              <input id="child-support-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+              <button class="admin-button" type="submit">Save support details</button>
+              <p class="admin-status" role="status" aria-live="polite" data-child-support-status></p>
+            </form>
+          </section>
+          <section class="admin-section" id="card-requests" data-child-view="card-requests" hidden>
+            <div class="admin-section-heading"><div><p class="admin-eyebrow">APPLICATIONS</p><h2>Card requests</h2></div><button class="admin-button admin-button-secondary" type="button" data-child-card-requests-refresh>Refresh requests</button></div>
+            <p class="admin-status" role="status" aria-live="polite" data-child-card-requests-status>Loading assigned customer requests…</p>
+            <div class="admin-request-list" data-child-card-requests></div>
+          </section>
+          <section class="admin-section" id="notification-activity" data-child-view="notifications" hidden>
+            <p class="admin-status" role="status" aria-live="polite" data-child-notification-load-status>Loading notifications…</p>
+            <div class="admin-panel admin-recent-list"><h3>Recent notifications</h3><div data-child-notifications></div></div>
+            <div class="admin-panel admin-recent-list"><h3>Notification history</h3><div data-child-notification-history></div></div>
+          </section>
+          <p class="admin-page-status" role="status" aria-live="polite" data-child-error></p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

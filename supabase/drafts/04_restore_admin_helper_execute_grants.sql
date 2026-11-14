@@ -1,0 +1,4 @@
+-- Superseded: use 05_password_customer_provisioning.sql.
+-- That migration supports the deployed private.is_current_admin(text) helper,
+-- the draft public.is_current_admin(text) helper, authenticated RLS policies,
+-- and the security-definer owners that call the helper.

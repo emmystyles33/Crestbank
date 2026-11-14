@@ -1,0 +1,20 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.netlify/
+
+# Supabase local temporary files
+supabase/.temp/
+
+# Local VS Code configuration that may contain credentials
+.vscode/mcp.json
+
+# Private project files
+dashboard/crestbank-receipt-CBS-EE2D86DA1D6.txt
+dashboard/admin/BUY ACCT 2 & GENERATE CARD accmoon.url
