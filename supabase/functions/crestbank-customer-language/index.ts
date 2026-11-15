@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const localOrigins = ["http://127.0.0.1:3000", "http://localhost:3000"];
 const allowedOrigins = new Set([
   ...localOrigins,
+  "https://crestbnk.netlify.app",
   ...(Deno.env.get("CRESTBANK_ALLOWED_ORIGINS") ?? "").split(","),
   Deno.env.get("CRESTBANK_ALLOWED_ORIGIN") ?? "",
 ].map(normalizeOrigin).filter((origin): origin is string => origin !== null));
@@ -26,7 +27,7 @@ function normalizeOrigin(value: string): string | null {
 
 function corsHeaders(origin: string | null): Headers {
   const headers = new Headers({
-    "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
+    "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type, x-supabase-api-version",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   });
