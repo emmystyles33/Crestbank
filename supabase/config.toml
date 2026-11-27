@@ -6,5 +6,5 @@ project_id = "sporydimnwnjsocctwjj"
 verify_jwt = false
 
 [functions.crestbank-customer-language]
-# The handler authenticates the customer's JWT itself so browser preflights work.
+# The handler verifies the customer's JWT and account link itself so browser preflights work.
 verify_jwt = false

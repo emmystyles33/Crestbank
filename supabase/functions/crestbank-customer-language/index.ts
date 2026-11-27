@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const localOrigins = ["http://127.0.0.1:3000", "http://localhost:3000"];
 const allowedOrigins = new Set([
   ...localOrigins,
+  "https://crestbank.site",
   "https://crestbnk.netlify.app",
   ...(Deno.env.get("CRESTBANK_ALLOWED_ORIGINS") ?? "").split(","),
   Deno.env.get("CRESTBANK_ALLOWED_ORIGIN") ?? "",
