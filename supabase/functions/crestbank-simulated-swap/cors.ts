@@ -2,6 +2,9 @@ const LOCAL_DEVELOPMENT_ORIGINS = [
   "http://127.0.0.1:3000",
   "http://localhost:3000",
 ];
+const PRODUCTION_ORIGINS = [
+  "https://crestbank.site",
+];
 
 function normalizeOrigin(value: string): string | null {
   try {
@@ -25,7 +28,7 @@ export function getAllowedOrigins(...configuredValues: Array<string | undefined>
     .flatMap((value) => value?.split(",") ?? [])
     .map(normalizeOrigin)
     .filter((origin): origin is string => origin !== null);
-  return new Set([...LOCAL_DEVELOPMENT_ORIGINS, ...configuredOrigins]);
+  return new Set([...LOCAL_DEVELOPMENT_ORIGINS, ...PRODUCTION_ORIGINS, ...configuredOrigins]);
 }
 
 export function isOriginAllowed(origin: string | null, allowedOrigins: Set<string>): boolean {
@@ -65,5 +68,5 @@ export function createPreflightResponse(req: Request, allowedOrigins: Set<string
     });
   }
 
-  return new Response(null, { status: 200, headers });
+  return new Response(null, { status: 204, headers });
 }

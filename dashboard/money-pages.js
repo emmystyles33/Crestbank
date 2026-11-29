@@ -92,7 +92,7 @@ if (swapForm) {
     }
     rateOutput.textContent = `1 BTC = ${usdFormatter.format(quote)} USD`;
     swapForm.querySelector("[data-swap-quote-time]").textContent =
-      ` LIVE MARKET PRICE · provided ${new Date(quoteUpdatedAt).toLocaleTimeString()}.`;
+      ` FIXED SIMULATED RATE · provided ${new Date(quoteUpdatedAt).toLocaleTimeString()}.`;
   }
 
   function updateSwapAvailability() {

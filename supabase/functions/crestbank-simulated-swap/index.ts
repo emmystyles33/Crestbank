@@ -34,7 +34,7 @@ function getIssuedAt(token: string): number | null {
 }
 
 function getUsdPerBtc() {
-  return { rate: 74000, fetchedAt: new Date().toISOString() };
+  return { rate: 60121, fetchedAt: new Date().toISOString() };
 }
 
 Deno.serve(async (req: Request) => {
