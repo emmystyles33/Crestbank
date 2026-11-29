@@ -1,17 +1,23 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": Deno.env.get("CRESTBANK_ALLOWED_ORIGIN") ?? "null",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const allowedOrigins = new Set([
+  "https://crestbank.site",
+  "https://crestbnk.netlify.app",
+  "http://127.0.0.1:3000",
+  "http://localhost:3000",
+]);
 
-function json(status: number, body: unknown) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+function createCorsHeaders(origin: string | null): Headers {
+  const headers = new Headers({
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
   });
+  if (origin && allowedOrigins.has(origin)) {
+    headers.set("Access-Control-Allow-Origin", origin);
+  }
+  return headers;
 }
 
 function getIssuedAt(token: string): number | null {
@@ -31,7 +37,23 @@ function stringField(body: Record<string, unknown>, name: string, maximum: numbe
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const origin = req.headers.get("Origin");
+  const corsHeaders = createCorsHeaders(origin);
+  const json = (status: number, body: unknown) => {
+    const headers = new Headers(corsHeaders);
+    headers.set("Content-Type", "application/json");
+    return new Response(JSON.stringify(body), { status, headers });
+  };
+
+  if (req.method === "OPTIONS") {
+    if (!origin || !allowedOrigins.has(origin)) return json(403, { error: "Origin is not allowed" });
+    const requestedMethod = req.headers.get("Access-Control-Request-Method");
+    if (requestedMethod && requestedMethod.toUpperCase() !== "POST") {
+      return json(405, { error: "CORS method is not allowed" });
+    }
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+  if (origin && !allowedOrigins.has(origin)) return json(403, { error: "Origin is not allowed" });
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
 
   const url = Deno.env.get("SUPABASE_URL");

@@ -9,9 +9,9 @@
     <link rel="icon" href="../../static/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="admin.css">
     <script src="demo-admin-config.js" defer></script>
-    <script src="admin-auth.js?v=20261111-4" defer></script>
+    <script src="admin-auth.js?v=20261129-1" defer></script>
     <script src="../demo-data.js" defer></script>
-    <script src="admin.js?v=20261115-2" defer></script>
+    <script src="admin.js?v=20261129-1" defer></script>
   </head>
   <body class="admin-page admin-auth-pending">
     <svg class="admin-icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -75,6 +75,10 @@
                 <div><label for="create-customer-city">City</label><input id="create-customer-city" name="city" autocomplete="address-level2"></div>
                 <div><label for="create-customer-postal">Postal / ZIP code</label><input id="create-customer-postal" name="postal_code" autocomplete="postal-code"></div>
                 <div class="admin-field-wide"><label for="create-customer-address">Residential address</label><input id="create-customer-address" name="residential_address" autocomplete="street-address" maxlength="160"></div>
+                <div class="admin-profile-image-row admin-field-wide">
+                  <img class="admin-profile-image" alt="Profile picture preview" data-create-customer-picture-preview hidden>
+                  <div><label for="create-customer-picture">Profile picture (optional)</label><input id="create-customer-picture" name="profile_picture" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><small>JPG, JPEG, PNG, or WEBP up to 5 MB.</small></div>
+                </div>
                 <div><label for="create-customer-password">Temporary password</label><input id="create-customer-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
                 <div><label for="create-customer-confirm-password">Confirm password</label><input id="create-customer-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
               </div>

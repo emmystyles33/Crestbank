@@ -720,14 +720,9 @@
   };
   const profileImagePathPattern = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}\/[0-9a-f]{32}\.(jpg|jpeg|png|webp)$/;
 
-  async function validateCustomerProfileImage(customerId, file) {
-    const id = validateCustomerId(customerId);
-    await requireCustomerProfileManager(id);
-    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(id)) {
-      throw new AdminAuthError("verification", "This customer ID cannot be used as a secure profile-image folder.");
-    }
+  async function validateProfileImageFile(file) {
     if (!file || !profileImageTypes[file.type] || file.size <= 0 || file.size > profileImageMaxSize) {
-      throw new AdminAuthError("verification", "Choose a PNG, JPEG, or WebP image no larger than 5 MB.");
+      throw new AdminAuthError("verification", "Choose a JPG, JPEG, PNG, or WEBP image no larger than 5 MB.");
     }
 
     let header;
@@ -755,6 +750,15 @@
       if (bitmap) bitmap.close();
     }
     return profileImageTypes[file.type].extension;
+  }
+
+  async function validateCustomerProfileImage(customerId, file) {
+    const id = validateCustomerId(customerId);
+    await requireCustomerProfileManager(id);
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(id)) {
+      throw new AdminAuthError("verification", "This customer ID cannot be used as a secure profile-image folder.");
+    }
+    return validateProfileImageFile(file);
   }
 
   async function getCustomerProfilePictureUrl(customerId, path) {
@@ -2270,6 +2274,7 @@
     saveManagedCustomerSupport,
     getAssignedCustomerProfile,
     getChildAdminAssignment,
+    validateProfileImageFile,
     validateCustomerProfileImage,
     getCustomerProfilePictureUrl,
     saveCustomerProfile,

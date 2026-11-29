@@ -21,6 +21,8 @@ function initializeOwnerDashboard() {
   const createCustomerForm = document.querySelector("[data-create-customer-form]");
   const createCustomerStatus = document.querySelector("[data-create-customer-status]");
   const createCustomerSubmit = document.querySelector("[data-create-customer-submit]");
+  const createCustomerPictureInput = createCustomerForm.elements.namedItem("profile_picture");
+  const createCustomerPicturePreview = document.querySelector("[data-create-customer-picture-preview]");
   const notificationForm = document.querySelector("[data-notification-form]");
   const supportForm = document.querySelector("[data-support-form]");
   const childAdminForm = document.querySelector("[data-child-admin-form]");
@@ -38,6 +40,8 @@ function initializeOwnerDashboard() {
   let notificationRequestId = 0;
   let profilePicturePreviewUrl = null;
   let profilePictureRequestId = 0;
+  let createCustomerPicturePreviewUrl = null;
+  let createCustomerPictureRequestId = 0;
   const pendingBalanceOperations = new Map();
   let balanceAddInProgress = false;
   let supportRequestId = 0;
@@ -97,6 +101,16 @@ function initializeOwnerDashboard() {
   function setCreateCustomerBusy(isBusy) {
     createCustomerSubmit.disabled = isBusy;
     createCustomerForm.querySelector("[data-create-customer-cancel]").disabled = isBusy;
+    createCustomerPictureInput.disabled = isBusy;
+  }
+
+  function clearCreateCustomerPicturePreview() {
+    if (createCustomerPicturePreviewUrl) {
+      URL.revokeObjectURL(createCustomerPicturePreviewUrl);
+      createCustomerPicturePreviewUrl = null;
+    }
+    createCustomerPicturePreview.removeAttribute("src");
+    createCustomerPicturePreview.hidden = true;
   }
 
   function formatUsd(amount) {
@@ -1098,8 +1112,30 @@ function initializeOwnerDashboard() {
   const createCustomerPasswordConfirmation = createCustomerForm.elements.namedItem("confirm_password");
   createCustomerPassword.addEventListener("input", () => createCustomerPasswordConfirmation.setCustomValidity(""));
   createCustomerPasswordConfirmation.addEventListener("input", () => createCustomerPasswordConfirmation.setCustomValidity(""));
+  createCustomerPictureInput.addEventListener("change", async (event) => {
+    const requestId = ++createCustomerPictureRequestId;
+    const file = event.currentTarget.files[0] || null;
+    clearCreateCustomerPicturePreview();
+    if (!file) return;
+    try {
+      await window.CrestBankAdminAuth.validateProfileImageFile(file);
+      if (requestId !== createCustomerPictureRequestId
+        || createCustomerPictureInput.files[0] !== file) return;
+      createCustomerPicturePreviewUrl = URL.createObjectURL(file);
+      createCustomerPicturePreview.src = createCustomerPicturePreviewUrl;
+      createCustomerPicturePreview.hidden = false;
+      showStatus(createCustomerStatus, "Profile picture preview ready.");
+    } catch (error) {
+      if (requestId !== createCustomerPictureRequestId) return;
+      createCustomerPictureInput.value = "";
+      clearCreateCustomerPicturePreview();
+      showStatus(createCustomerStatus, error.message || "The selected profile picture is invalid.", true);
+    }
+  });
   createCustomerForm.querySelector("[data-create-customer-cancel]").addEventListener("click", () => {
+    createCustomerPictureRequestId += 1;
     createCustomerForm.reset();
+    clearCreateCustomerPicturePreview();
     createCustomerForm.hidden = true;
     createCustomerStatus.textContent = "";
     createCustomerStatus.classList.remove("is-visible", "is-error");
@@ -1114,24 +1150,50 @@ function initializeOwnerDashboard() {
     if (!createCustomerForm.reportValidity()) return;
     const profile = customerCreateProfile();
     const temporaryPassword = createCustomerPassword.value;
+    const profilePicture = createCustomerPictureInput.files[0] || null;
     setCreateCustomerBusy(true);
-    showStatus(createCustomerStatus, "Creating the customer account securely…");
+    showStatus(
+      createCustomerStatus,
+      profilePicture ? "Validating the profile picture and creating the customer account securely…" : "Creating the customer account securely…"
+    );
     let customerId;
     try {
+      if (profilePicture) {
+        await window.CrestBankAdminAuth.validateProfileImageFile(profilePicture);
+      }
       customerId = createCustomerId();
       const result = await window.CrestBankAdminAuth.createCustomerAccount(customerId, profile, temporaryPassword);
+      let pictureError = null;
+      if (profilePicture) {
+        showStatus(createCustomerStatus, "Customer account created. Saving the profile picture…");
+        try {
+          await window.CrestBankAdminAuth.saveCustomerProfile(customerId, profile, profilePicture);
+        } catch (error) {
+          pictureError = error.message || "The selected profile picture could not be saved.";
+        }
+      }
       createCustomerForm.reset();
+      clearCreateCustomerPicturePreview();
       createCustomerForm.hidden = true;
-      showStatus(createCustomerStatus, `Customer created successfully. Email ${result.email} is confirmed for immediate sign-in. Customer ID: ${result.customer_id}.`);
+      showStatus(
+        createCustomerStatus,
+        pictureError
+          ? `Customer created successfully, but the profile picture could not be saved: ${pictureError}`
+          : `Customer created successfully. Email ${result.email} is confirmed for immediate sign-in. Customer ID: ${result.customer_id}.`,
+        Boolean(pictureError)
+      );
       const refreshResults = await Promise.allSettled([
         loadLiveCustomers(),
         loadOverviewBalanceTotals(),
         loadDashboardStatistics()
       ]);
       if (refreshResults.some((refreshResult) => refreshResult.status === "rejected")) {
+        const refreshMessage = pictureError
+          ? `Dashboard data could not be refreshed. The customer was created, but the profile picture could not be saved: ${pictureError}`
+          : "Customer created successfully, but the dashboard could not refresh all data. Reload the page to see the latest records.";
         showStatus(
           createCustomerStatus,
-          `Customer created successfully, but the dashboard could not refresh all data. Reload the page to see the latest records.`,
+          refreshMessage,
           true
         );
       }
