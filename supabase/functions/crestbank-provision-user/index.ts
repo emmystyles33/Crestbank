@@ -293,6 +293,30 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    let verifiedAuthUser = false;
+    try {
+      const { data: verifiedAuth, error: verifyAuthError } = await adminClient.auth.admin.getUserById(createdUser.id);
+      verifiedAuthUser = !verifyAuthError
+        && verifiedAuth.user?.email?.trim().toLowerCase() === email;
+    } catch {
+      console.error("Could not verify the newly created Auth account through Supabase Auth Admin.");
+    }
+    if (!verifiedAuthUser) {
+      let cleanupFailed = false;
+      try {
+        const { error: cleanupError } = await adminClient.auth.admin.deleteUser(createdUser.id);
+        cleanupFailed = Boolean(cleanupError);
+      } catch {
+        cleanupFailed = true;
+      }
+      if (cleanupFailed) {
+        return json(500, {
+          error: "The newly created Auth account could not be verified or removed. Contact the account owner before retrying.",
+        });
+      }
+      return json(502, { error: "The newly created Auth account could not be verified and was removed." });
+    }
+
     let linkedCustomerId: string | null = null;
     let customerError: { code?: string; message?: string } | null = null;
     try {
